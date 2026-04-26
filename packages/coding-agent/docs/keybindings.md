@@ -20,6 +20,23 @@ After editing `keybindings.json`, run `/reload` in pi to apply the changes witho
 
 Modifier combinations: `ctrl+shift+x`, `alt+ctrl+x`, `ctrl+shift+alt+x`, `ctrl+1`, etc.
 
+The `super` modifier (Command key on macOS, Win key on Linux/Windows) is supported in terminals that use the Kitty keyboard protocol (Kitty, Ghostty). Most terminals intercept the Command/Win key before it reaches the terminal.
+
+## macOS
+
+On macOS, pi displays `option` instead of `alt` in keybinding hints to match the physical key label.
+
+**Option key:** The Option key sends `alt` sequences, but most macOS terminals need explicit configuration to do this:
+
+- **Terminal.app:** Enable *Use Option as Meta key* in Preferences → Profiles → Keyboard
+- **iTerm2:** Set *Left Option key* to *Esc+* in Profiles → Keys
+- **Kitty / Ghostty:** Option key works as `alt` by default
+- **VS Code terminal:** Set `terminal.integrated.macOptionIsMeta` to `true` in settings
+
+Without this configuration, `alt` keybindings (word navigation, word deletion, follow-up queue) will not work.
+
+**Command key:** The Command key is available as the `super` modifier only in Kitty and Ghostty (via the Kitty keyboard protocol). iTerm2, Terminal.app, and VS Code intercept Command shortcuts before they reach the terminal. If your terminal supports it, you can bind Command shortcuts in `keybindings.json` using the `super` modifier (e.g. `"super+v"`).
+
 ## All Actions
 
 ### TUI Editor Cursor Movement
